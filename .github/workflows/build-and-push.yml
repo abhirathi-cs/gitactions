@@ -1,0 +1,40 @@
+name: Build and Push Package
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "demo-package/**"
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build the package
+        working-directory: demo-package
+        run: |
+          python -m pip install build
+          python -m build
+          ls -l dist/
+
+      - name: Set up Cloudsmith CLI with OIDC
+        uses: cloudsmith-io/cloudsmith-cli-action@v3
+        with:
+          oidc-namespace: "YOUR-WORKSPACE"
+          oidc-service-slug: "SERVICE-ACCOUNT-SLUG"
+
+      - name: Push to Cloudsmith
+        run: |
+          cloudsmith push python YOUR-WORKSPACE/YOUR-REPO demo-package/dist/*.whl --republish
+          cloudsmith push python YOUR-WORKSPACE/YOUR-REPO demo-package/dist/*.tar.gz --republish

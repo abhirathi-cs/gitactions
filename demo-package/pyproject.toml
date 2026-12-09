@@ -1,0 +1,12 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cloudsmith-demo-pkg"
+version = "0.1.0"
+description = "Demo package for the Cloudsmith GHA assessment"
+requires-python = ">=3.8"
+
+[tool.setuptools.packages.find]
+where = ["src"]
