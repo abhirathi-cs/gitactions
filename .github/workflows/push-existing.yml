@@ -21,7 +21,7 @@ jobs:
 
       - name: Push existing file (raw format)
         run: |
-          cloudsmith push raw abhishek_test/assessment-service packages/sample.txt \
+          cloudsmith push raw abhishek_test/git_actions packages/sample.txt \
             --name sample-file \
             --version 1.0.0 \
             --republish

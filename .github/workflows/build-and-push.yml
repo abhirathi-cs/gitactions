@@ -36,5 +36,5 @@ jobs:
 
       - name: Push to Cloudsmith
         run: |
-          cloudsmith push python abhishek_test/assessment-service demo-package/dist/*.whl --republish
-          cloudsmith push python abhishek_test/assessment-service demo-package/dist/*.tar.gz --republish
+          cloudsmith push python abhishek_test/git_actions demo-package/dist/*.whl --republish
+          cloudsmith push python abhishek_test/git_actions demo-package/dist/*.tar.gz --republish
