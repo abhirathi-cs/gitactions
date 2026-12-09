@@ -31,10 +31,10 @@ jobs:
       - name: Set up Cloudsmith CLI with OIDC
         uses: cloudsmith-io/cloudsmith-cli-action@v3
         with:
-          oidc-namespace: "YOUR-WORKSPACE"
-          oidc-service-slug: "SERVICE-ACCOUNT-SLUG"
+          oidc-namespace: "abhishek_test"
+          oidc-service-slug: "assessment-service"
 
       - name: Push to Cloudsmith
         run: |
-          cloudsmith push python YOUR-WORKSPACE/YOUR-REPO demo-package/dist/*.whl --republish
-          cloudsmith push python YOUR-WORKSPACE/YOUR-REPO demo-package/dist/*.tar.gz --republish
+          cloudsmith push python abhishek_test/assessment-service demo-package/dist/*.whl --republish
+          cloudsmith push python abhishek_test/assessment-service demo-package/dist/*.tar.gz --republish

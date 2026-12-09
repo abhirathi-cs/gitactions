@@ -1,0 +1,27 @@
+name: Push Existing Package
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Cloudsmith CLI with OIDC
+        uses: cloudsmith-io/cloudsmith-cli-action@v3
+        with:
+          oidc-namespace: "abhishek_test"
+          oidc-service-slug: "assessment-service"
+
+      - name: Push existing file (raw format)
+        run: |
+          cloudsmith push raw abhishek_test/assessment-service packages/sample.txt \
+            --name sample-file \
+            --version 1.0.0 \
+            --republish
