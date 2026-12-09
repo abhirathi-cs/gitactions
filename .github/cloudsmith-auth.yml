@@ -1,0 +1,24 @@
+name: Cloudsmith OIDC Auth Test
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write   # REQUIRED: lets the job request an OIDC token from GitHub
+  contents: read    # needed to check out code
+
+jobs:
+  auth-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Cloudsmith CLI with OIDC
+        uses: cloudsmith-io/cloudsmith-cli-action@v3
+        with:
+          oidc-namespace: "abhishek_test"
+          oidc-service-slug: "assessment-service"
+          verify-auth: "true"   # runs `cloudsmith whoami` during setup
+
+      - name: Confirm who we are
+        run: cloudsmith whoami
